@@ -1,14 +1,16 @@
 ---
-name: alist-webdav-mount
-description: "通过 Alist + RaiDrive 将网盘（夸克/百度/阿里/天翼等）挂载为本地磁盘。涵盖 Docker 部署 Alist、配置网盘驱动、获取与更新 Cookie/Token、RaiDrive WebDAV 挂载、文件批量整理（分类/重命名/移动/去重）。当用户提到连接网盘、挂载网盘、Alist、RaiDrive、WebDAV、网盘 Cookie 更新、网盘文件整理时触发。"
+name: ai-netdisk
+description: "让 AI 助手连接并操作网盘（夸克/百度/阿里/天翼等）内容的工具。涵盖网盘挂载为本地磁盘、Cookie/Token 获取与更新、文件批量整理（分类/重命名/移动/去重）。当用户提到连接网盘、挂载网盘、AI 调用网盘文件、网盘内容整理、网盘 Cookie 更新时触发。"
 agent_created: true
 ---
 
-# Alist + RaiDrive 网盘挂载与管理
+# AI 网盘连接器
 
 ## 概述
 
-通过 Alist（Docker 容器）统一管理多个网盘，再用 RaiDrive 将 Alist 的 WebDAV 接口挂载为本地磁盘，实现对网盘文件的本地化操作。支持夸克网盘、百度网盘、阿里云盘、天翼云盘等多种驱动。
+本 skill 让 AI 助手能够**连接你的网盘，直接读取、检索与整理其中的文件内容**。
+
+底层通过 Alist（Docker 容器）统一管理多个网盘，并以 WebDAV / 本地磁盘挂载的方式，使 AI 能像操作本地文件一样去调用网盘里的内容——无论是分类归档、重命名去重，还是批量读取后再处理。支持夸克网盘、百度网盘、阿里云盘、天翼云盘等多种驱动。
 
 ---
 
@@ -111,7 +113,7 @@ python scripts/update_cookie.py \
 3. 更新 `addition.cookie` 字段
 4. 验证状态变为 `work`
 
-> 详见 `references/alist_api.md` 了解完整 API
+> 详见 `references/netdisk_api.md` 了解完整 API
 
 ---
 
@@ -167,7 +169,7 @@ python scripts/update_cookie.py \
 | 重命名 | `POST /api/fs/rename` | `path`(旧完整路径), `name`(新名) |
 | 删除 | `POST /api/fs/remove` | `dir`, `names: []` |
 
-> 完整 API 文档见 `references/alist_api.md`
+> 完整 API 文档见 `references/netdisk_api.md`
 
 ### 批量整理注意事项
 
@@ -198,5 +200,5 @@ python scripts/update_cookie.py \
 - `update_cookie.py` — 通用 Cookie 更新脚本，支持任意基于 Cookie 的 Alist 网盘驱动
 
 ### references/
-- `alist_api.md` — Alist REST API 完整参考（认证、文件操作、存储管理、错误码）
+- `netdisk_api.md` — 网盘 REST API 完整参考（认证、文件操作、存储管理、错误码）
 - `drivers.md` — 各网盘驱动配置说明（夸克/百度/阿里/天翼等）

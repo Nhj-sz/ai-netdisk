@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" font-family="-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7f9fc"/>
+      <stop offset="1" stop-color="#eef2f7"/>
+    </linearGradient>
+    <linearGradient id="ai" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="gate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0ea5e9"/>
+      <stop offset="1" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="880" height="460" fill="url(#bg)"/>
+
+  <!-- Title -->
+  <text x="440" y="48" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">AI 网盘连接器 · ai-netdisk</text>
+  <text x="440" y="76" text-anchor="middle" font-size="14" fill="#64748b">让 AI 助手连接网盘，直接读取、检索与整理其中的文件内容</text>
+
+  <!-- Node: AI Assistant -->
+  <rect x="40" y="150" width="170" height="90" rx="14" fill="url(#ai)"/>
+  <text x="125" y="190" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">用户 / AI 助手</text>
+  <text x="125" y="214" text-anchor="middle" font-size="12" fill="#e0e7ff">"整理我的网盘"</text>
+
+  <!-- Arrow 1 -->
+  <path d="M210 195 H300" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="255" y="183" text-anchor="middle" font-size="11" fill="#64748b">调用</text>
+
+  <!-- Node: Skill -->
+  <rect x="300" y="150" width="180" height="90" rx="14" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="390" y="188" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">本 Skill</text>
+  <text x="390" y="212" text-anchor="middle" font-size="12" fill="#475569">连接 · 编排 · 操作</text>
+
+  <!-- Arrow 2 -->
+  <path d="M480 195 H560" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="520" y="183" text-anchor="middle" font-size="11" fill="#64748b">WebDAV</text>
+
+  <!-- Node: Gateway Alist -->
+  <rect x="560" y="150" width="170" height="90" rx="14" fill="url(#gate)"/>
+  <text x="645" y="188" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">网盘网关</text>
+  <text x="645" y="212" text-anchor="middle" font-size="12" fill="#e0f2fe">Alist (本地服务)</text>
+
+  <!-- Arrow 3 -->
+  <path d="M645 240 V280" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Cloud targets -->
+  <g>
+    <rect x="430" y="290" width="430" height="120" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="455" y="318" font-size="13" font-weight="700" fill="#334155">网盘内容（统一接入）</text>
+    <g font-size="13" fill="#475569">
+      <rect x="455" y="332" width="92" height="34" rx="8" fill="#f1f5f9"/><text x="501" y="354" text-anchor="middle">夸克网盘</text>
+      <rect x="560" y="332" width="92" height="34" rx="8" fill="#f1f5f9"/><text x="606" y="354" text-anchor="middle">百度网盘</text>
+      <rect x="665" y="332" width="92" height="34" rx="8" fill="#f1f5f9"/><text x="711" y="354" text-anchor="middle">阿里云盘</text>
+      <rect x="770" y="332" width="78" height="34" rx="8" fill="#f1f5f9"/><text x="809" y="354" text-anchor="middle">天翼…</text>
+    </g>
+    <text x="455" y="392" font-size="12" fill="#64748b">AI 可执行：分类归档 · 重命名去重 · 批量读取后再处理</text>
+  </g>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L8 3 L0 6 Z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+</svg>
